@@ -1,0 +1,38 @@
+# Ambientes virtuais locais
+.venv/
+venv/
+env/
+ENV/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Bancos de dados locais
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Python e ferramentas de teste
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Sistema operacional e arquivos temporários de editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

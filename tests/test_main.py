@@ -1,0 +1,19 @@
+from fastapi.testclient import TestClient
+
+from src.main import app
+
+client = TestClient(app)
+
+
+def test_root_returns_online_status():
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "online"
+
+
+def test_health_check():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "healthy"}
