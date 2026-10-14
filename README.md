@@ -1,6 +1,8 @@
 # WorkFlow-App
 
-API inicial para gestão e acompanhamento de fluxos de trabalho. No estado atual, o projeto serve como base de desenvolvimento FastAPI: oferece somente verificações simples de disponibilidade e ainda não implementa funcionalidades de produto.
+Aplicação para organizar e acompanhar fluxos de trabalho. Atualmente, este repositório contém uma API inicial FastAPI com verificações simples de disponibilidade; ainda não implementa funcionalidades de produto.
+
+**Estado:** em desenvolvimento.
 
 ## Estado atual
 
@@ -9,13 +11,13 @@ API inicial para gestão e acompanhamento de fluxos de trabalho. No estado atual
 - A documentação interativa do FastAPI fica disponível em `/docs`.
 - Os testes automatizados cobrem as duas rotas.
 
-Ainda não existem funcionalidades financeiras, dashboard, autenticação, acesso a banco de dados, modelos ou schemas de domínio, nem integração com IA. `src/database.py`, `src/models.py` e `src/schemas.py` estão vazios; as dependências relacionadas continuam listadas no manifesto, mas não são usadas diretamente pelo código atual.
+Ainda não existem funcionalidades financeiras, dashboard, autenticação, acesso a banco de dados, modelos ou schemas de domínio, nem integração com IA. `src/database.py`, `src/models.py` e `src/schemas.py` estão vazios. SQLite aparece apenas como possibilidade no README inicial remoto e não está implementado nem configurado.
 
 ## Estrutura
 
 ```text
 assets/
-  images/       Recursos visuais (vazio atualmente)
+  images/       Capturas de ecrã e recursos visuais (vazio atualmente)
 docs/           Documentação adicional (vazio atualmente)
 src/
   main.py       Aplicação FastAPI e rotas
@@ -92,6 +94,14 @@ Ou use diretamente o interpretador do ambiente:
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
+## Capturas de ecrã
+
+Quando existirem, as imagens do projeto ficam em `assets/images/`.
+
 ## Variáveis de ambiente
 
 `.env.example` está vazio e a aplicação atual não lê variáveis de ambiente. Não há variáveis de configuração definidas ou necessárias neste estágio. Arquivos `.env` locais e suas variantes são ignorados pelo Git; não adicione credenciais ao código ou ao repositório.
+
+## Autora
+
+**Mariana** · [@marianavagostini-byte](https://github.com/marianavagostini-byte)

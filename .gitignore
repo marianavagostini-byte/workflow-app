@@ -1,3 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
 # Ambientes virtuais locais
 .venv/
 venv/
@@ -17,9 +22,7 @@ ENV/
 *.sqlite3
 *.sqlite3-*
 
-# Python e ferramentas de teste
-__pycache__/
-*.py[cod]
+# Testes, ferramentas e artefatos de build
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -28,11 +31,13 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+*.log
 
-# Sistema operacional e arquivos temporários de editores
+# Sistema operativo e arquivos temporários de editores
 .DS_Store
 Thumbs.db
 Desktop.ini
 *.swp
 *.swo
 *~
+.idea/
