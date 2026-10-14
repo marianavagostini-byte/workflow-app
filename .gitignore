@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais e segredos
+.venv/
+venv/
+env/
+.env
+
+# Bancos de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Testes e build
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+*.log
+
+# Editores e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
