@@ -1,107 +1,77 @@
-# WorkFlow-App
+![WorkFlow App](docs/images/cover.svg)
 
-Aplicação para organizar e acompanhar fluxos de trabalho. Atualmente, este repositório contém uma API inicial FastAPI com verificações simples de disponibilidade; ainda não implementa funcionalidades de produto.
+# WorkFlow App
 
-**Estado:** em desenvolvimento.
+**Early-stage workflow API built with Python, FastAPI, and pytest.**
 
-## Estado atual
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 
-- `GET /` retorna uma mensagem e o status da API.
-- `GET /health` retorna o status de saúde da API.
-- A documentação interativa do FastAPI fica disponível em `/docs`.
-- Os testes automatizados cobrem as duas rotas.
+**Status:** In development — product features are planned, not implemented yet.
 
-Ainda não existem funcionalidades financeiras, dashboard, autenticação, acesso a banco de dados, modelos ou schemas de domínio, nem integração com IA. `src/database.py`, `src/models.py` e `src/schemas.py` estão vazios. SQLite aparece apenas como possibilidade no README inicial remoto e não está implementado nem configurado.
+## What Exists Today
 
-## Estrutura
+- **Implemented:** `GET /` returns API status
+- **Implemented:** `GET /health` returns health status
+- **Implemented:** interactive FastAPI docs at `/docs`
+- **Implemented:** pytest tests covering both routes
+- **Planned:** workflow domain models, persistence, authentication, and product endpoints
 
-```text
-assets/
-  images/       Capturas de ecrã e recursos visuais (vazio atualmente)
-docs/           Documentação adicional (vazio atualmente)
-src/
-  main.py       Aplicação FastAPI e rotas
-  database.py   Reservado para uso futuro; vazio atualmente
-  models.py     Reservado para uso futuro; vazio atualmente
-  schemas.py    Reservado para uso futuro; vazio atualmente
-tests/
-  test_main.py  Testes das rotas existentes
-.env.example    Modelo vazio; nenhuma variável de ambiente está definida
-requirements.txt
+## Architecture
+
+![Architecture](docs/images/architecture.svg)
+
+```mermaid
+flowchart LR
+    Client --> FastAPI[FastAPI app]
+    FastAPI --> Root[GET /]
+    FastAPI --> Health[GET /health]
+    Root --> JSON[JSON response]
+    Health --> JSON
+    Pytest[pytest + TestClient] --> FastAPI
 ```
 
-## Pré-requisitos
+## How It Works
 
-- Windows e PowerShell.
-- Python 3.14 para usar o ambiente virtual existente deste workspace. A versão do Python no `PATH` pode ser diferente; use o interpretador do `.venv` nos comandos abaixo.
+1. A client sends an HTTP request.
+2. FastAPI routes it to the status or health handler.
+3. The handler returns a small JSON response.
+4. Automated tests verify both responses.
 
-## Ambiente virtual e dependências
+## Usage Example
 
-No PowerShell, a partir da pasta do projeto:
+```bash
+curl http://127.0.0.1:8000/health
+# {"status":"healthy"}
+```
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-python --version
+## Getting Started
+
+```bash
+git clone https://github.com/marianavagostini-byte/workflow-app.git
+cd workflow-app
+python -m venv .venv
 python -m pip install -r requirements.txt
-```
-
-Se o ambiente virtual ainda não existir, crie-o uma única vez com Python 3.14 antes da ativação:
-
-```powershell
-py -3.14 -m venv .venv
-```
-
-Se a política do PowerShell impedir a ativação, não é necessário alterar a política: invoque o interpretador do ambiente diretamente:
-
-```powershell
-.\.venv\Scripts\python.exe --version
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-O manifesto lista FastAPI, Uvicorn, SQLAlchemy, Pydantic, python-dotenv, pytest e httpx. As dependências não estão fixadas em versões; portanto, o arquivo não reproduz exatamente o conjunto instalado. SQLAlchemy e python-dotenv não são usados diretamente pelo código atual; Pydantic também não é importado diretamente pela aplicação ou pelos testes atuais.
-
-## Executar a API
-
-Com o `.venv` ativado, inicie o servidor:
-
-```powershell
 python -m uvicorn src.main:app --reload
 ```
 
-Ou, sem ativar o ambiente:
+## Testing
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn src.main:app --reload
-```
-
-Endereços locais padrão:
-
-- API: <http://127.0.0.1:8000/>
-- Saúde: <http://127.0.0.1:8000/health>
-- Documentação interativa: <http://127.0.0.1:8000/docs>
-
-## Testes
-
-Com o `.venv` ativado:
-
-```powershell
+```bash
 python -m pytest -v
 ```
 
-Ou use diretamente o interpretador do ambiente:
+## Project Structure
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -v
+```text
+src/main.py        FastAPI application and routes
+src/database.py    Reserved for future persistence (currently empty)
+src/models.py      Reserved for future domain models (currently empty)
+src/schemas.py     Reserved for future schemas (currently empty)
+tests/test_main.py Tests for the implemented routes
 ```
 
-## Capturas de ecrã
+## Author
 
-Quando existirem, as imagens do projeto ficam em `assets/images/`.
-
-## Variáveis de ambiente
-
-`.env.example` está vazio e a aplicação atual não lê variáveis de ambiente. Não há variáveis de configuração definidas ou necessárias neste estágio. Arquivos `.env` locais e suas variantes são ignorados pelo Git; não adicione credenciais ao código ou ao repositório.
-
-## Autora
-
-**Mariana** · [@marianavagostini-byte](https://github.com/marianavagostini-byte)
+**Mariana Vieira** · [GitHub](https://github.com/marianavagostini-byte) · [LinkedIn](https://www.linkedin.com/in/mariana-vieira-1b4980213/)
