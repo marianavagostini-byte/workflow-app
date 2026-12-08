@@ -56,6 +56,8 @@ python -m uvicorn src.main:app --reload
 
 ## Interactive API Docs (Swagger)
 
+![Swagger UI](docs/images/swagger.png)
+
 Run the app locally (see Getting Started above), then open http://127.0.0.1:8000/docs in your browser to explore the interactive Swagger documentation.
 
 The implemented routes are only:
