@@ -1,5 +1,3 @@
-![WorkFlow App](docs/images/cover.svg)
-
 # WorkFlow App
 
 **Early-stage workflow API built with Python, FastAPI, and pytest.**
@@ -55,6 +53,15 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m uvicorn src.main:app --reload
 ```
+
+## Interactive API Docs (Swagger)
+
+Run the app locally (see Getting Started above), then open http://127.0.0.1:8000/docs in your browser to explore the interactive Swagger documentation.
+
+The implemented routes are only:
+
+- `GET /`
+- `GET /health`
 
 ## Testing
 
